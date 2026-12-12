@@ -1,1 +1,0 @@
-../../docs/agent-contracts.md

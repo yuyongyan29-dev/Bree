@@ -379,6 +379,16 @@ mod tests {
     }
 
     #[test]
+    fn short_ids_are_minimal_and_distinct_in_a_dense_snapshot() {
+        let keys: Vec<_> = (0..4096).rev().map(|n| format!("{n:016x}")).collect();
+        let aliases = unique_prefixes(&keys);
+        assert_eq!(aliases, keys);
+        let mut reversed = keys;
+        reversed.reverse();
+        assert_eq!(unique_prefixes(&reversed), reversed);
+    }
+
+    #[test]
     fn collisions_extend_every_affected_prefix_including_full_hash_collisions() {
         let keys = [
             "12345678abc00000aa",
