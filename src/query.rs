@@ -379,6 +379,13 @@ mod tests {
     }
 
     #[test]
+    fn empty_and_singleton_snapshots_keep_one_prefix_per_key() {
+        assert!(unique_prefixes(&[]).is_empty());
+        let keys = [String::from("aabbccddeeff0011")];
+        assert_eq!(unique_prefixes(&keys), ["aabbccdd"]);
+    }
+
+    #[test]
     fn short_ids_are_minimal_and_distinct_in_a_dense_snapshot() {
         let keys: Vec<_> = (0..4096).rev().map(|n| format!("{n:016x}")).collect();
         let aliases = unique_prefixes(&keys);
